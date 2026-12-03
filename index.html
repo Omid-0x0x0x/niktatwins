@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio Twin Nikta</title>
+<style>
+:root{--g:#c9f26b;--bg:#0b0b0b;--fg:#f5f5f7;--mut:#a1a1a6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--g);z-index:20}
+nav{position:fixed;top:0;width:100%;padding:14px 20px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;background:rgba(11,11,11,.6);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:10;border-bottom:1px solid #222}
+nav a{color:var(--mut);text-decoration:none;font-size:12px;padding:4px 8px;border-radius:99px;transition:.3s}
+nav a.on,nav a:hover{color:#000;background:var(--g)}
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 24px 60px;scroll-snap-align:start;position:relative}
+section::before{content:"";position:absolute;inset:auto 0 0 0;height:50%;background:radial-gradient(60% 100% at 50% 100%,rgba(60,120,30,.35),transparent);pointer-events:none}
+.hero h1{font-size:clamp(44px,9vw,110px);font-weight:700;letter-spacing:-.03em;line-height:1.02}
+.hero p{font-size:clamp(18px,2.4vw,28px);color:var(--mut);margin-top:20px}
+.grad{background:linear-gradient(90deg,#ff6b6b,#7aa2ff,var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lang{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--g);margin-bottom:18px}
+h2{font-size:clamp(34px,6.5vw,76px);font-weight:700;letter-spacing:-.02em;line-height:1.05;max-width:16ch}
+.lead{font-size:clamp(17px,2.2vw,26px);color:var(--mut);max-width:30ch;margin-top:20px;line-height:1.4}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 60px;margin-top:48px}
+.stats div span{display:block;color:var(--mut);font-size:15px}
+.stats div b{display:block;color:var(--g);font-size:clamp(24px,3.4vw,40px);margin-top:4px}
+.card{margin-top:44px;background:#161616;border:1px solid #262626;border-radius:28px;padding:24px;max-width:460px;width:100%}
+.card img{width:100%;border-radius:16px;display:block;margin-bottom:18px}
+.card h3{color:var(--g);font-size:26px}
+.card p{color:var(--mut);margin-top:6px;font-size:16px;line-height:1.45}
+.conn{margin-top:36px;max-width:34ch;font-size:clamp(17px,2vw,22px);line-height:1.55;color:var(--mut)}
+.conn b{color:var(--fg)}
+.cta{margin-top:36px;display:inline-block;background:var(--g);color:#000;padding:14px 30px;border-radius:99px;font-weight:600;font-size:17px;text-decoration:none}
+.badge{width:130px;height:130px;border-radius:50%;margin-bottom:30px;box-shadow:0 0 60px rgba(122,162,255,.5)}
+.r{opacity:0;transform:translateY(60px) scale(.96);filter:blur(8px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),filter 1s}
+.r.in{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}
+[dir=rtl] .lead,[dir=rtl] .conn{direction:rtl}
+@media(prefers-reduced-motion:reduce){.r{transition:none;opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav"></nav>
+
+<section class="hero" id="top">
+  <img class="badge r" id="badge" src="__IMG_BADGE__" alt="">
+  <h1 class="r d1">Audio <span class="grad">Twin</span> Nikta</h1>
+  <p class="r d2">10 languages. One search. Scroll ↓</p>
+</section>
+
+<main id="main"></main>
+
+<script>
+const L=[
+{c:"en",n:"English",dir:"ltr",t:"Looking for my audio twin in Västerås, Sweden",lead:"Spotify says someone near Västerås listens just like me. Is it you?",age:"Age",star:"Star sign",lis:"Usually listens",jo:"Joined Spotify",v:["25","Libra","Evening","April 2016"],th:"From my twin's library",tp:"Played 18 times.",ch:"How we're connected",cn:"We hop from <b>Younes Bayat</b> to <b>Rauw Alejandro</b> without missing a beat. <b>9</b> of our top artists are the same. We each played <b>Raze Penhoon</b> more than <b>6</b> times. Parallel lives.",cta:"Message me"},
+{c:"sv",n:"Svenska",dir:"ltr",t:"Letar efter min audio twin i Västerås",lead:"Spotify säger att någon nära Västerås lyssnar precis som jag. Är det du?",age:"Ålder",star:"Stjärntecken",lis:"Lyssnar oftast",jo:"Gick med i Spotify",v:["25","Våg","På kvällen","april 2016"],th:"Från min twins bibliotek",tp:"Spelad 18 gånger.",ch:"Så här är vi kopplade",cn:"Vi hoppar från <b>Younes Bayat</b> till <b>Rauw Alejandro</b> utan att tappa takten. <b>9</b> av våra toppartister är samma. Vi har båda spelat <b>Raze Penhoon</b> mer än <b>6</b> gånger. Parallella liv.",cta:"Skriv till mig"},
+{c:"fa",n:"فارسی",dir:"rtl",t:"دنبال دوقلوی صوتی‌م در وستروس سوئد می‌گردم",lead:"اسپاتیفای می‌گه یه نفر نزدیک وستروس دقیقاً مثل من موسیقی گوش می‌ده. خودتی؟",age:"سن",star:"برج",lis:"معمولاً گوش می‌ده",jo:"عضویت در اسپاتیفای",v:["۲۵","ترازو","عصرها","آوریل ۲۰۱۶"],th:"از کتابخانه‌ی دوقلوی من",tp:"۱۸ بار پخش شده.",ch:"چطور به هم وصل هستیم",cn:"ما بدون وقفه از <b>یونس بیات</b> به <b>راوو الخاندرو</b> می‌پریم. <b>۹</b> تا از خواننده‌های برتر ما یکی‌ان. هر دو بیشتر از <b>۶</b> بار <b>رازِ پنهون</b> رو گوش دادیم. زندگی‌های موازی.",cta:"پیام بده"},
+{c:"es",n:"Español",dir:"ltr",t:"Busco a mi gemelo de audio en Västerås, Suecia",lead:"Spotify dice que alguien cerca de Västerås escucha igual que yo. ¿Eres tú?",age:"Edad",star:"Signo",lis:"Suele escuchar",jo:"Se unió a Spotify",v:["25","Libra","Por la noche","abril de 2016"],th:"De la biblioteca de mi gemelo",tp:"La ha reproducido 18 veces.",ch:"Cómo estamos conectados",cn:"Saltamos de <b>Younes Bayat</b> a <b>Rauw Alejandro</b> sin perder el ritmo. <b>9</b> de nuestros artistas favoritos son los mismos. Ambos escuchamos <b>Raze Penhoon</b> más de <b>6</b> veces. Vidas paralelas.",cta:"Escríbeme"},
+{c:"de",n:"Deutsch",dir:"ltr",t:"Ich suche meinen Audio-Zwilling in Västerås, Schweden",lead:"Spotify sagt, dass jemand in der Nähe von Västerås genauso hört wie ich. Bist du das?",age:"Alter",star:"Sternzeichen",lis:"Hört meistens",jo:"Bei Spotify seit",v:["25","Waage","Abends","April 2016"],th:"Aus der Bibliothek meines Zwillings",tp:"18-mal gespielt.",ch:"So sind wir verbunden",cn:"Wir springen von <b>Younes Bayat</b> zu <b>Rauw Alejandro</b>, ohne einen Takt zu verpassen. <b>9</b> unserer Top-Künstler sind identisch. Wir haben beide <b>Raze Penhoon</b> öfter als <b>6</b>-mal gehört. Parallele Leben.",cta:"Schreib mir"},
+{c:"fr",n:"Français",dir:"ltr",t:"Je cherche mon jumeau audio à Västerås, en Suède",lead:"Spotify dit que quelqu'un près de Västerås écoute exactement comme moi. C'est toi ?",age:"Âge",star:"Signe",lis:"Écoute en général",jo:"Inscrit sur Spotify",v:["25","Balance","Le soir","avril 2016"],th:"De la bibliothèque de mon jumeau",tp:"Écouté 18 fois.",ch:"Ce qui nous relie",cn:"On passe de <b>Younes Bayat</b> à <b>Rauw Alejandro</b> sans perdre le rythme. <b>9</b> de nos artistes préférés sont les mêmes. On a chacun écouté <b>Raze Penhoon</b> plus de <b>6</b> fois. Des vies parallèles.",cta:"Écris-moi"},
+{c:"ar",n:"العربية",dir:"rtl",t:"أبحث عن توأمي الصوتي في فيستيروس بالسويد",lead:"يقول سبوتيفاي إن شخصًا قرب فيستيروس يستمع مثلي تمامًا. هل هو أنت؟",age:"العمر",star:"البرج",lis:"يستمع عادةً",jo:"انضم إلى سبوتيفاي",v:["٢٥","الميزان","في المساء","أبريل ٢٠١٦"],th:"من مكتبة توأمي",tp:"تم تشغيلها ١٨ مرة.",ch:"كيف نرتبط",cn:"ننتقل من <b>يونس بيات</b> إلى <b>راو أليخاندرو</b> دون أن نفقد الإيقاع. <b>٩</b> من أفضل فنانينا هم أنفسهم. وكلانا شغّل <b>Raze Penhoon</b> أكثر من <b>٦</b> مرات. حياتان متوازيتان.",cta:"راسلني"},
+{c:"tr",n:"Türkçe",dir:"ltr",t:"İsveç'in Västerås kentinde ses ikizimi arıyorum",lead:"Spotify, Västerås yakınlarında tam benim gibi dinleyen biri olduğunu söylüyor. Sen misin?",age:"Yaş",star:"Burç",lis:"Genelde dinler",jo:"Spotify'a katıldı",v:["25","Terazi","Akşamları","Nisan 2016"],th:"İkizimin kütüphanesinden",tp:"18 kez çalmış.",ch:"Nasıl bağlıyız",cn:"<b>Younes Bayat</b>'tan <b>Rauw Alejandro</b>'ya ritmi kaçırmadan geçiyoruz. En çok dinlediğimiz sanatçılardan <b>9</b>'u aynı. İkimiz de <b>Raze Penhoon</b>'u <b>6</b> kereden fazla dinledik. Paralel hayatlar.",cta:"Bana yaz"},
+{c:"fi",n:"Suomi",dir:"ltr",t:"Etsin äänikaksostani Västeråsissa, Ruotsissa",lead:"Spotifyn mukaan joku Västeråsin lähellä kuuntelee aivan kuten minä. Oletko se sinä?",age:"Ikä",star:"Horoskooppi",lis:"Kuuntelee yleensä",jo:"Liittyi Spotifyyn",v:["25","Vaaka","Iltaisin","huhtikuu 2016"],th:"Kaksoseni kirjastosta",tp:"Soitettu 18 kertaa.",ch:"Miten olemme yhteydessä",cn:"Hyppäämme <b>Younes Bayatista</b> <b>Rauw Alejandroon</b> rytmiä menettämättä. <b>9</b> suosikkiartististamme on samoja. Kumpikin on kuunnellut <b>Raze Penhoonia</b> yli <b>6</b> kertaa. Rinnakkaiset elämät.",cta:"Laita viestiä"},
+{c:"ru",n:"Русский",dir:"ltr",t:"Ищу своего аудио-близнеца в Вестеросе, Швеция",lead:"Spotify говорит, что кто-то рядом с Вестеросом слушает музыку точно так же, как я. Это ты?",age:"Возраст",star:"Знак зодиака",lis:"Обычно слушает",jo:"Присоединился к Spotify",v:["25","Весы","По вечерам","апрель 2016"],th:"Из библиотеки моего близнеца",tp:"Прослушано 18 раз.",ch:"Как мы связаны",cn:"Мы переходим от <b>Younes Bayat</b> к <b>Rauw Alejandro</b>, не теряя ритма. <b>9</b> наших топ-исполнителей совпадают. Мы оба слушали <b>Raze Penhoon</b> больше <b>6</b> раз. Параллельные жизни.",cta:"Напиши мне"}
+];
+L[9].t="Ищу своего аудио-близнеца в Вестерос, Швеция";
+L[9].t="Ищу аудио-близнеца в Вестерасе, Швеция";
+L[9].lead="Spotify говорит, что кто-то рядом с Вестерасом слушает музыку точно так же, как я. Это ты?";
+const main=document.getElementById("main"),nav=document.getElementById("nav");
+L.forEach((x,i)=>{
+ const s=document.createElement("section");
+ s.id="l-"+x.c; s.dir=x.dir; s.lang=x.c;
+ s.innerHTML=`
+ <div class="lang r">${String(i+1).padStart(2,"0")} / 10 · ${x.n}</div>
+ <h2 class="r d1">${x.t}</h2>
+ <p class="lead r d2">${x.lead}</p>
+ <div class="stats r d3">
+  <div><span>${x.age}</span><b>${x.v[0]}</b></div>
+  <div><span>${x.star}</span><b>${x.v[1]}</b></div>
+  <div><span>${x.lis}</span><b>${x.v[2]}</b></div>
+  <div><span>${x.jo}</span><b>${x.v[3]}</b></div>
+ </div>
+ <div class="card r d3">
+  <img src="__IMG_COVER__" alt="Range Mesi — ONEDAM">
+  <h3>Range Mesi</h3><p>ONEDAM · ${x.th}<br>${x.tp}</p>
+ </div>
+ <div class="conn r d4"><h3 style="color:var(--g);margin-bottom:10px">${x.ch}</h3>${x.cn}</div>
+ <a class="cta r d4" href="#">${x.cta}</a>`;
+ main.appendChild(s);
+ const a=document.createElement("a");a.href="#l-"+x.c;a.textContent=x.n;nav.appendChild(a);
+});
+// hide image slots that were not embedded
+document.querySelectorAll("img").forEach(im=>{if((im.getAttribute("src")||"").startsWith("__IMG"))im.style.display="none"});
+// scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in");else e.target.classList.remove("in")}),{threshold:.25});
+document.querySelectorAll(".r").forEach(el=>io.observe(el));
+// progress bar + active nav
+const bar=document.getElementById("bar"),links=[...nav.querySelectorAll("a")],secs=[...document.querySelectorAll("main section")];
+addEventListener("scroll",()=>{
+ const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
+ let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight/2)cur=i});
+ links.forEach((a,i)=>a.classList.toggle("on",i===cur));
+},{passive:true});
+</script>
+</body>
+</html>
